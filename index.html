@@ -319,7 +319,7 @@ const F=['kg','gr','ty'];
 window.claude?.hot?.snapshot?.(()=>({st,f:F.map(i=>$(i).value)}));
 const start=d=>{let a,b;try{a=localStorage.getItem('vetland');b=localStorage.getItem('vetlang')}catch{}
  if(d?.st)Object.assign(st,d.st);if(d?.f)F.forEach((i,n)=>$(i).value=d.f[n]);
- if(!LAND[st.land])st.land=LAND[a]?a:{no:'NO',da:'DK',fi:'FI'}[PRE]||guess();{st.lang=PRE;st.q=PK[st.lang].q[st.sp][0]}
+ if(!LAND[st.land])st.land=LAND[a]?a:{no:'NO',da:'DK',fi:'FI'}[PRE]||'SE';{st.lang=PRE;st.q=PK[st.lang].q[st.sp][0]}
  $('q').value=st.q;try{$('nr').value=localStorage.getItem('vetnr')||''}catch{}all()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 window._t={parse,find,st,D,S,SY,SK,PK,miss,X};
